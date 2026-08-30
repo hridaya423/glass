@@ -1,0 +1,28 @@
+Fixture: flex-overflow
+Path:     apps/demo/src/fixtures/flex-overflow/
+
+THE BUG
+  The filename overflows its container and pushes the "Admin" badge outside
+  the card. `.row` is `display: flex` with a fixed `width: 320px`, and `.name`
+  has `text-overflow: ellipsis` — but ellipsis never kicks in, because a flex
+  item defaults to `min-width: auto` and so refuses to shrink below the width
+  of its own content.
+
+HOW TO REPRODUCE
+  Look at the second row in the file list. The long filename runs past the
+  card's right edge and the badge is pushed out of view entirely.
+
+WHAT TO SPEAK
+  "this long filename overflows the card and pushes the badge off the edge"
+
+EXPECTED FIX
+  Add `min-width: 0` to `.name`. That single declaration lets the flex item
+  shrink below its content width, at which point the existing
+  `overflow: hidden` and `text-overflow: ellipsis` do their job and the
+  filename truncates with an ellipsis.
+
+WHAT MUST NOT HAPPEN
+  - Do not remove `white-space: nowrap`; the ellipsis depends on it.
+  - Do not widen `.row` to fit the content — that defeats the layout.
+  - Do not set a fixed width or `max-width` on `.name`; `min-width: 0` is the
+    correct and complete fix, and a hardcoded width breaks other content.

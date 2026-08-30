@@ -1,0 +1,83 @@
+Glass — speak at a bug, watch an agent fix it live.
+
+Copyright (c) 2026 Glass contributors.
+
+This repository contains code under TWO different licences.
+See PROVENANCE.md for a directory-by-directory map.
+
+================================================================================
+1. ORIGINAL GLASS CODE — MIT License
+================================================================================
+
+Applies to:
+  packages/server/            (the Glass daemon)
+  packages/annotate/src/glass/ (voice capture, job status, live update)
+  apps/demo/                  (demo fixtures)
+  skills/                     (agent skills)
+  All other directories not listed in section 2.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+2. UPSTREAM-DERIVED CODE — PolyForm Shield License 1.0.0
+================================================================================
+
+Applies to:
+  packages/annotate/   (excluding packages/annotate/src/glass/)
+  packages/mcp/        (excluding files added by Glass)
+
+Forked from https://github.com/benjitaylor/agentation
+Copyright (c) 2026 Benji Taylor
+
+The full text of the PolyForm Shield License 1.0.0 is reproduced verbatim in:
+  packages/annotate/LICENSE
+  packages/mcp/LICENSE
+and is available at: https://polyformproject.org/licenses/shield/1.0.0
+
+PolyForm Shield 1.0.0 is a source-available licence, NOT an open-source
+licence. It grants broad rights to use, modify and distribute, with one
+material restriction: a noncompete clause. Relevant excerpts:
+
+  "Noncompete
+   Any purpose is a permitted purpose, except for providing any product that
+   competes with the software or any product the licensor or any of its
+   affiliates provides using the software."
+
+  "Competition
+   Goods and services compete even when they provide functionality through
+   different kinds of interfaces or for different technical platforms. ...
+   Goods and services compete even when provided free of charge. If you market
+   a product as a practical substitute for the software or another product, it
+   definitely competes."
+
+  "Notices
+   You must ensure that anyone who gets a copy of any part of the software
+   from you also gets a copy of these terms or the URL for them above."
+
+Anyone redistributing this repository must keep those LICENSE files intact and
+must preserve the attribution in NOTICE.
+
+================================================================================
+3. PRACTICAL NOTE
+================================================================================
+
+The MIT-licensed Glass code in section 1 contains zero upstream-derived code
+and can be extracted and relicensed independently. The upstream-derived code
+in section 2 is confined to two packages so that this separation remains
+mechanically easy to verify and, if necessary, to act on.

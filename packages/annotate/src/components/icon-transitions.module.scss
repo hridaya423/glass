@@ -1,0 +1,40 @@
+.iconState {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform-origin: center;
+}
+
+.iconStateFast {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  transform-origin: center;
+}
+
+.iconFade {
+  transition: opacity 0.2s ease;
+}
+
+.iconFadeFast {
+  transition: opacity 0.15s ease;
+}
+
+.visible {
+  opacity: 1 !important;
+}
+
+.visibleScaled {
+  opacity: 1 !important;
+  transform: scale(1);
+}
+
+.hidden {
+  opacity: 0 !important;
+}
+
+.hiddenScaled {
+  opacity: 0 !important;
+  transform: scale(0.8);
+}
+
+.sending {
+  opacity: 0.5 !important;
+  transform: scale(0.8);
+}

@@ -1,0 +1,30 @@
+Fixture: clipped-tooltip
+Path:     apps/demo/src/fixtures/clipped-tooltip/
+
+THE BUG
+  The tooltip is rendered but cut off. `.card` sets `overflow: hidden`, and
+  `.tooltip` is positioned at `top: 100%` — entirely outside the card's box —
+  so the card clips it at the bottom edge. The text "Revenue is up 12% this
+  quarter" is never fully visible.
+
+HOW TO REPRODUCE
+  Hover the "i" button in the Total revenue card. The tooltip appears as a
+  thin dark sliver along the card's bottom border, with its text sliced off.
+
+WHAT TO SPEAK (a realistic utterance, not a spec)
+  "the tooltip is clipped by the card, it gets cut off at the bottom edge"
+
+EXPECTED FIX
+  Remove `overflow: hidden` from `.card` (or set it to `visible`). The card
+  has no other reason to clip: it has rounded corners but no inner content
+  that requires clipping, so dropping it is safe.
+
+  An agent may instead propose `overflow: clip` with `overflow-clip-margin`,
+  or moving the tooltip out of the card via a portal. Both are acceptable —
+  the test is that the tooltip is fully readable afterwards.
+
+WHAT MUST NOT HAPPEN
+  - Do not remove `position: relative` from `.card`; the tooltip's absolute
+    positioning depends on it.
+  - Do not change the tooltip's `top: 100%`, which is what puts it below the
+    card in the first place.

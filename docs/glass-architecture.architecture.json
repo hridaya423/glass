@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Glass agent loop",
+    "quality_profile": "showcase",
+    "viewBox": [1380, 720],
+    "views": [
+      {
+        "id": "point-to-change",
+        "label": "Point to code change",
+        "focus": ["glass-ui", "daemon", "agy", "workspace", "demo"],
+        "note": "Follow one complaint from browser context through the safe local edit and live result."
+      },
+      {
+        "id": "cloud-plan",
+        "label": "Hosted planning",
+        "focus": ["glass-ui", "daemon", "cloud-run", "adk-gemini", "agy"],
+        "note": "Cloud Run adds an advisory plan while the local daemon keeps repository control."
+      },
+      {
+        "id": "safety-boundary",
+        "label": "Safety boundary",
+        "focus": ["daemon", "job-store", "agy", "workspace", "mcp"],
+        "note": "Git checkpoints, verification, and authenticated routes keep one job reversible."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "speech",
+      "type": "external",
+      "label": "Voice input",
+      "sublabel": "voice path",
+      "tag": "optional",
+      "pos": [50, 60],
+      "size": [240, 78]
+    },
+    {
+      "id": "glass-ui",
+      "type": "frontend",
+      "label": "Glass UI",
+      "sublabel": "Glass selection + transcript",
+      "tag": "browser",
+      "pos": [50, 250],
+      "size": [240, 92]
+    },
+    {
+      "id": "demo",
+      "type": "frontend",
+      "label": "Demo page",
+      "sublabel": "Broken fixture + Vite HMR",
+      "tag": "live result",
+      "pos": [50, 490],
+      "size": [240, 92]
+    },
+    {
+      "id": "daemon",
+      "type": "backend",
+      "label": "Glass daemon",
+      "sublabel": "sessions · jobs · SSE · verify",
+      "tag": "local control plane",
+      "pos": [390, 250],
+      "size": [270, 108]
+    },
+    {
+      "id": "job-store",
+      "type": "database",
+      "label": "SQLite state",
+      "sublabel": "sessions · jobs · checkpoints",
+      "pos": [390, 490],
+      "size": [270, 92]
+    },
+    {
+      "id": "mcp",
+      "type": "backend",
+      "label": "MCP adapter",
+      "sublabel": "stdio tools -> daemon routes",
+      "tag": "authenticated",
+      "pos": [390, 610],
+      "size": [270, 78]
+    },
+    {
+      "id": "cloud-run",
+      "type": "cloud",
+      "label": "Cloud Run planner",
+      "sublabel": "POST /plan",
+      "tag": "optional hosted step",
+      "pos": [750, 60],
+      "size": [270, 92]
+    },
+    {
+      "id": "adk-gemini",
+      "type": "cloud",
+      "label": "Google ADK",
+      "sublabel": "Gemini 3.5 Flash plan",
+      "tag": "Vertex AI",
+      "pos": [1100, 60],
+      "size": [240, 92]
+    },
+    {
+      "id": "agy",
+      "type": "external",
+      "label": "AGY coding agent",
+      "sublabel": "background process",
+      "tag": "local execution",
+      "pos": [750, 300],
+      "size": [270, 92]
+    },
+    {
+      "id": "workspace",
+      "type": "external",
+      "label": "Git workspace",
+      "sublabel": "checkpoint -> edit -> verify -> revert",
+      "tag": "safe boundary",
+      "pos": [1100, 300],
+      "size": [240, 92]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Browser + local daemon",
+      "wraps": ["speech", "glass-ui", "demo", "daemon", "job-store", "mcp"],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "Google Cloud",
+      "wraps": ["cloud-run", "adk-gemini"],
+      "pad": 28
+    },
+    {
+      "kind": "security-group",
+      "label": "Repository control",
+      "wraps": ["agy", "workspace"],
+      "pad": 28
+    }
+  ],
+  "connections": [
+    {
+      "id": "voice-to-ui",
+      "from": "speech",
+      "to": "glass-ui",
+      "label": "transcript",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "ui-to-daemon",
+      "from": "glass-ui",
+      "to": "daemon",
+      "label": "annotation + complaint",
+      "variant": "emphasis",
+      "labelDy": -40
+    },
+    {
+      "id": "daemon-to-ui",
+      "from": "daemon",
+      "to": "glass-ui",
+      "label": "SSE phases",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "top",
+      "via": [[525, 190], [170, 190]]
+    },
+    {
+      "id": "daemon-to-store",
+      "from": "daemon",
+      "to": "job-store",
+      "label": "persist state",
+      "labelDy": 80,
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "mcp-to-daemon",
+      "from": "mcp",
+      "to": "daemon",
+      "label": "job routes",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "via": [[525, 590], [700, 590], [700, 410], [525, 410]],
+      "labelAt": [735, 500]
+    },
+    {
+      "id": "daemon-to-cloud",
+      "from": "daemon",
+      "to": "cloud-run",
+      "label": "POST /plan",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "via": [[525, 190], [885, 190]]
+    },
+    {
+      "id": "cloud-to-adk",
+      "from": "cloud-run",
+      "to": "adk-gemini",
+      "label": "ADK Runner",
+      "variant": "emphasis"
+    },
+    {
+      "id": "adk-to-cloud",
+      "from": "adk-gemini",
+      "to": "cloud-run",
+      "label": "advisory plan",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "via": [[1220, 210], [885, 210]]
+    },
+    {
+      "id": "daemon-to-agy",
+      "from": "daemon",
+      "to": "agy",
+      "label": "checkpointed job",
+      "variant": "emphasis",
+      "labelDy": 24
+    },
+    {
+      "id": "agy-to-workspace",
+      "from": "agy",
+      "to": "workspace",
+      "label": "edit files",
+      "variant": "emphasis"
+    },
+    {
+      "id": "workspace-to-daemon",
+      "from": "workspace",
+      "to": "daemon",
+      "label": "watch + verify",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "right",
+      "via": [[1220, 240], [700, 240], [700, 304]]
+    },
+    {
+      "id": "workspace-to-demo",
+      "from": "workspace",
+      "to": "demo",
+      "label": "Vite HMR / reload",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left",
+      "via": [[1360, 346], [1360, 710], [20, 710], [20, 536]],
+      "labelAt": [1120, 690]
+    }
+  ]
+}

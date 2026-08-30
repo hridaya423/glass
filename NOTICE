@@ -1,0 +1,41 @@
+Glass
+Copyright (c) 2026 Glass contributors.
+
+--------------------------------------------------------------------------------
+Upstream attribution
+--------------------------------------------------------------------------------
+
+This product began as a fork of Agentation.
+
+    Agentation
+    https://github.com/benjitaylor/agentation
+    Copyright (c) 2026 Benji Taylor
+    Licensed under PolyForm Shield License 1.0.0
+
+The following directories are derived from that project and remain under the
+PolyForm Shield License 1.0.0:
+
+    packages/annotate/    (excluding packages/annotate/src/glass/)
+    packages/mcp/         (excluding files added by Glass)
+
+Pinned upstream revision: 8158a97c10c37e577b0a6e2d3175d143918216cd
+(recorded in .upstream-pinned)
+
+We are grateful to Benji Taylor for building and publishing Agentation, and for
+the considerable amount of hard browser-side work it contains — in particular
+the element-identification and React source-location utilities, which are
+substantially better than what we would have written ourselves.
+
+--------------------------------------------------------------------------------
+What Glass adds
+--------------------------------------------------------------------------------
+
+Everything else in this repository is original work by the Glass contributors,
+licensed under the MIT License:
+
+    packages/server/             the Glass daemon
+    packages/annotate/src/glass/ voice capture, job status, live update
+    apps/demo/                   demo fixtures
+    skills/                      agent skills
+
+See PROVENANCE.md for the complete file-by-file map.

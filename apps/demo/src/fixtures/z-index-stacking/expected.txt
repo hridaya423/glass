@@ -1,0 +1,30 @@
+Fixture: z-index-stacking
+Path:     apps/demo/src/fixtures/z-index-stacking/
+
+THE BUG
+  The account dropdown opens *behind* the sticky header. `.header` is
+  `position: sticky` with `z-index: 50`; `.dropdown` is absolutely positioned
+  with `z-index: 10`. Both are compared in the same stacking context, so 50
+  beats 10 and the menu is painted underneath the header it hangs from.
+
+HOW TO REPRODUCE
+  Click "Account". The menu appears, but its top portion is hidden behind the
+  dark sticky bar — the first item is unreadable and unclickable.
+
+WHAT TO SPEAK
+  "the dropdown opens behind the header, it's hidden underneath it"
+
+EXPECTED FIX
+  Raise `.dropdown`'s `z-index` above the header's — e.g. `z-index: 60`.
+
+  A better fix, if the agent finds it: give `.header` a lower `z-index`
+  (e.g. `z-index: 10`) and a higher one to `.dropdown` (e.g. `z-index: 20`),
+  so the ordering is explicit rather than a race to larger numbers. Either is
+  acceptable; the test is that the menu is fully visible and clickable.
+
+WHAT MUST NOT HAPPEN
+  - Do not remove `position: sticky` from `.header` — the sticky behaviour is
+    the point of the component.
+  - Do not add `z-index: 9999` without also ensuring it is compared in the
+    right stacking context. Here it happens to work, but it is the habit that
+    causes this bug in the first place.

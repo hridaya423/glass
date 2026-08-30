@@ -1,0 +1,66 @@
+{
+  "layout": "panorama",
+  "style": "paper",
+  "animation": "trace",
+  "canvas": {"width": 1600, "height": 1200, "fps": 20, "frames": 96},
+  "density": "balanced",
+  "aspect_ratio": "landscape",
+  "motion_level": "subtle",
+  "signature": "@glass",
+  "title": {
+    "prefix": "The loop inside",
+    "highlight": "Glass",
+    "subtitle": "Point at a bug. Speak. Let the agent edit the repo safely."
+  },
+  "input_title": "Browser / input",
+  "input_style": "boxed",
+  "inputs": [
+    {"label": "Select", "icon": "scan", "icon_style": "illustrated", "icon_motion": "scope-scan", "color": "#55c7b5"},
+    {"label": "Speak", "icon": "message", "icon_style": "illustrated", "icon_motion": "trigger-ping", "color": "#f08ab5"},
+    {"label": "MCP", "icon": "terminal", "icon_style": "illustrated", "icon_motion": "tool-spark", "color": "#7c9cf2"}
+  ],
+  "core": {
+    "title": "Glass control plane",
+    "subtitle": "the daemon owns the job",
+    "cards": [
+      {"title": "Capture", "body": "context + transcript", "icon": "eye", "icon_style": "hero", "icon_size": "hero", "icon_motion": "eye-scan", "color": "#55c7b5"},
+      {"title": "Plan", "body": "ADK + Gemini 3.5 Flash", "icon": "brain", "icon_style": "hero", "icon_size": "hero", "icon_motion": "think-pulse", "color": "#7c9cf2"},
+      {"title": "Edit", "body": "AGY + Git checkpoint", "icon": "gear", "icon_style": "hero", "icon_size": "hero", "icon_motion": "gear-spin", "color": "#f0b45b"}
+    ]
+  },
+  "decision": {"title": "Verified?", "body": "checks + changed files", "yes_label": "Live update"},
+  "output": {"label": "Updated UI", "icon": "check", "icon_style": "illustrated", "icon_motion": "output-pop", "color": "#55c7b5"},
+  "loop_label": "Watcher -> Vite HMR -> browser; revert stays one step away",
+  "retry_label": "No / report failure or revert",
+  "left_panel": {
+    "title": "Safe boundary",
+    "badge": "local repo",
+    "down_label": "Protect",
+    "up_label": "Evidence",
+    "cards": [
+      {"title": "Checkpoint", "body": "capture Git\nbefore the edit", "icon": "checkpoint", "icon_style": "illustrated", "icon_motion": "memory-write", "color": "#55c7b5"},
+      {"title": "Verify", "body": "typecheck, build\nchanged files", "icon": "shield", "icon_style": "illustrated", "icon_motion": "shield-check", "color": "#7c9cf2"},
+      {"title": "Revert", "body": "restore the\nlast checkpoint", "icon": "rollback", "icon_style": "illustrated", "icon_motion": "output-pop", "color": "#f08ab5"}
+    ]
+  },
+  "center_panel": {
+    "title": "Hosted plan",
+    "subtitle": "Cloud Run keeps the repository out of the cloud",
+    "footer": "Advisory only",
+    "cards": [
+      {"title": "Cloud Run", "body": "POST /plan\nsmall HTTP service", "icon": "cloud", "icon_style": "illustrated", "icon_motion": "trigger-ping", "color": "#7c9cf2"},
+      {"title": "Google ADK", "body": "Runner + session\nshort plan", "icon": "orchestrator", "icon_style": "illustrated", "icon_motion": "think-pulse", "color": "#55c7b5"},
+      {"title": "Gemini 3.5", "body": "Vertex AI\nreason over context", "icon": "model", "icon_style": "illustrated", "icon_motion": "think-pulse", "color": "#f0b45b"}
+    ]
+  },
+  "right_panel": {
+    "title": "Background execution",
+    "incoming_label": "Dispatch",
+    "return_label": "Result",
+    "cards": [
+      {"title": "AGY", "body": "read files\nmake the edit", "icon": "agent", "icon_style": "illustrated", "icon_motion": "tool-spark", "color": "#f0b45b"},
+      {"title": "Workspace", "body": "watch + verify\nGit remains undo", "icon": "folder", "icon_style": "illustrated", "icon_motion": "memory-write", "color": "#55c7b5"},
+      {"title": "SSE + HMR", "body": "phases to browser\nstate stays live", "icon": "broadcast", "icon_style": "illustrated", "icon_motion": "output-pop", "color": "#7c9cf2"}
+    ]
+  }
+}
