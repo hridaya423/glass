@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Point at a UI bug. Speak the fix. Watch the code change.</strong></p>
 
-Glass turns visual feedback into a verified repository edit. Select the element that looks wrong, save the annotation, and press Speak. Glass combines your transcript with browser and source context, sends the task to a background AGY coding agent, streams progress back to the page, and keeps the result reversible through a Git checkpoint.
+Glass turns visual feedback into a repository edit, checks the result, and keeps it reversible with a Git checkpoint. Select the element that looks wrong, save the annotation, and press Speak. Glass sends your transcript and browser context to a background AGY coding agent, then streams progress back to the page.
 
 ## Run it locally
 
@@ -19,13 +19,13 @@ From the repository root:
 
 Open http://127.0.0.1:5173. The daemon listens on http://127.0.0.1:4747, and the demo proxies its requests there. The workspace passed to the daemon must be a Git repository. The installed server binary exposes the same command as glass serve.
 
-The demo opens on a realistic analytics dashboard with one deliberate defect: the revenue tooltip is clipped by its card. Select the tooltip, save the annotation, press Speak, and describe the problem. Stop recording to review the transcript, then send it to the agent. Alt+Space provides the same push-to-talk flow for keyboard users. The toolbar shows each job phase while the watcher and Vite HMR repaint the page after the edit.
+The demo opens on an analytics dashboard with one deliberate defect: the card clips its revenue tooltip. Select the tooltip, save the annotation, press Speak, and describe the problem. Stop recording to review the transcript, then send it to the agent. Alt+Space provides the same push-to-talk flow. The toolbar shows each job phase, and Vite HMR updates the page when the edit lands.
 
 ![Glass architecture](docs/glass-architecture-handdrawn/glass-architecture.png)
 
 ## The local loop
 
-The product path is:
+Each edit follows this path:
 
     browser toolbar -> local daemon -> Git checkpoint -> AGY agent
           ^                 |                 |
@@ -34,7 +34,7 @@ The product path is:
 
 The browser captures the element selector, geometry, nearby text, accessibility data, computed styles, React component information, and a source-file hint when one can be resolved. The daemon creates the annotation, accepts recorded audio when a provider is configured, and queues one job at a time. AGY runs against the configured workspace and the daemon verifies the changed files with the repository's local typecheck and build tools.
 
-Glass does not reload a Vite page after every write. The file watcher narrates the change and Vite repaints it, which preserves the page state. A page without HMR can reload as a fallback.
+The file watcher reports changes while Vite updates the page through HMR, preserving its state. Pages without HMR can reload as a fallback.
 
 ## Cloud Run planner
 
@@ -61,7 +61,7 @@ Run the local daemon with the returned service URL:
 
 The deployment script grants unauthenticated access so a local daemon can call the planner without a separate Google identity. That is suitable for a hackathon demo, but a production deployment should put authentication and quota controls in front of /plan because each request can consume model quota. Building and testing Glass never creates a Cloud Run resource.
 
-The repository-backed architecture map is in [docs/glass-architecture.html](docs/glass-architecture.html). A hand-drawn publishing set, including PNG, SVG, MP4, GIF, and an editable Excalidraw source, is in [docs/glass-architecture-handdrawn](docs/glass-architecture-handdrawn).
+The architecture map is in [docs/glass-architecture.html](docs/glass-architecture.html). [docs/glass-architecture-handdrawn](docs/glass-architecture-handdrawn) contains the hand-drawn diagram as PNG, SVG, MP4, and GIF, with an editable Excalidraw source.
 
 ## Voice input
 
@@ -80,7 +80,7 @@ When no provider is available, the browser Web Speech API can supply the transcr
 
 The daemon binds to 127.0.0.1 and only accepts loopback origins for CORS. Read routes preserve legacy protocol compatibility, while voice upload and repository-changing routes require the bearer token stored at ~/.glass/token. The Vite proxy reads that token on the server side, so it does not enter the browser bundle or an SSE URL.
 
-Glass refuses to edit a non-Git workspace. Before an agent runs, it saves a checkpoint and temporarily stashes dirty work. Revert restores the agent changes and the user's previous work. The runner trusts the resulting Git status instead of an agent success flag, so an agent that was blocked from writing cannot produce a false green result.
+Glass refuses to edit a non-Git workspace. Before an agent runs, the daemon saves a checkpoint and temporarily stashes dirty work. Revert undoes the agent's changes and restores the user's previous work. The runner checks Git status rather than trusting the agent's success flag, so a process that could not write files cannot claim a successful edit.
 
 Verification reports three different outcomes. verified means a local check passed, verification-failed means a check ran and implicated the change, and changed-unverified means the workspace had no usable check. Missing tools, timeouts, and broken verifiers stay in the last category because they do not prove that the edit is bad.
 

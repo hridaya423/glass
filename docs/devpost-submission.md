@@ -10,7 +10,7 @@ The Taskmaster
 
 ## Inspiration
 
-Visual bug reports lose their most useful context as soon as they become tickets. A reviewer sees the broken element, but the coding agent receives a screenshot, a vague sentence, and no reliable path back to the responsible source. Glass keeps that context intact and turns the report into a safe background task.
+When a visual bug becomes a ticket, the reviewer often has to reconstruct what they just saw. The coding agent gets a screenshot and a sentence, but no reliable path to the responsible source. We built Glass to keep the selected element and its browser context attached to the instruction.
 
 ## What it does
 
@@ -24,21 +24,21 @@ For complex instructions, the daemon can call a planner deployed on Google Cloud
 
 The browser surface is a React and TypeScript annotation toolbar. A local Node.js daemon owns job scheduling, Git safety, transcription, verification, file watching, and the SSE event stream. AGY performs the background code edit. The hosted planner is a separate Cloud Run service built with Google ADK and Gemini 3.5 Flash on Vertex AI.
 
-The boundary is deliberate: multimodal intent planning can scale in Google Cloud, while source code and credentials stay on the developer's machine. The Cloud Run planner returns advice, not side effects. The daemon validates the request, checkpoints the repository, runs one job at a time, verifies the changed files, and exposes an idempotent revert operation.
+Google Cloud handles intent planning while source code and credentials stay on the developer's machine. The Cloud Run planner returns a plan; it cannot execute an edit. The daemon validates the request, checkpoints the repository, runs one job at a time, and verifies the changed files. Its revert operation is idempotent.
 
 ## Challenges
 
-The hardest part was making agent success mean something. A coding process can exit successfully without changing a file, and an existing repository can already have failing checks. Glass trusts Git state rather than an agent status flag, compares verification failures with the changed-file set, and distinguishes a verified change, a proven regression, and a change that could not be checked.
+The hardest part was deciding when an edit had succeeded. A coding process can exit successfully without changing a file, and a repository can have failing checks before the agent touches it. Glass checks Git state rather than trusting the agent's status flag. It compares verification failures with the changed-file set to distinguish a verified change from a proven regression or a change that could not be checked.
 
-Voice input also needed a visible, recoverable flow. Glass supports push-to-talk with Alt+Space and an explicit Speak button, shows a recording state, stops into transcript review, and sends only after the user confirms the text.
+Voice input needed a way to catch mistakes before sending. Glass supports push-to-talk with Alt+Space and an explicit Speak button. It shows when recording is active, lets the user review the transcript after stopping, and sends only after they confirm the text.
 
 ## Accomplishments
 
-Glass completes the full path from visual selection to a reversible repository edit. The implementation includes a real background queue, persisted job events, authenticated mutation routes, loopback-only CORS, source-context capture, speech fallback, live page updates, verification, and safe revert behavior. The automated suite covers 363 unit and integration tests plus a 24-step end-to-end run that starts a real daemon, opens the built demo, creates an annotation, launches an agent, observes SSE events, and confirms the fixture changed.
+Glass takes a visual selection through to a reversible repository edit. It includes a background queue, persisted job events, authenticated mutation routes, loopback-only CORS, source-context capture, speech fallback, live page updates, verification, and safe revert behavior. The automated suite covers 363 unit and integration tests plus a 24-step end-to-end run that starts a real daemon, opens the built demo, creates an annotation, launches a deterministic test agent, observes SSE events, and confirms the fixture changed.
 
 ## What we learned
 
-Autonomy is mostly boundary design. The model is only one part of the system; the useful product comes from preserving context, making progress observable, defining who may edit the repository, and refusing to claim verification when no reliable check ran. Separating cloud planning from local execution produced a cleaner security story and a simpler deployment model.
+We spent as much effort on the execution rules as on the model: preserving context, showing progress, controlling repository access, and reporting when no reliable verification ran. Separating cloud planning from local execution gave each component a clear responsibility and kept the deployment smaller.
 
 ## What's next
 
@@ -47,6 +47,10 @@ The next step is visual verification against the original selected region, follo
 ## Technologies
 
 Gemini 3.5 Flash, Vertex AI, Google ADK, Google Cloud Run, TypeScript, React, Node.js, Vite, AGY, SQLite, Server-Sent Events, Git, Vitest, and ElevenLabs.
+
+## Pre-existing code disclosure
+
+The annotation toolbar and MCP baseline are derived from Agentation by Benji Taylor and retain their PolyForm Shield 1.0.0 license. Glass adds the voice workflow, local daemon, background-agent execution, Git safety, verification, demo, and Cloud Run planner. NOTICE and PROVENANCE.md document the attribution and the boundary between original and derived code.
 
 ## Links
 
